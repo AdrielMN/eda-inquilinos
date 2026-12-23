@@ -37,3 +37,18 @@ El script imprime un resumen en la terminal y guarda las gráficas en `figuras/`
 - Fuma el 47.82 % de los inquilinos; el 53.56 % tiene mascotas y el 52.64 % prefiere quedarse en casa como plan perfecto.
 - Nivel educativo: 6,113 universitaria, 3,231 secundaria y 2,656 primaria.
 - Mediana de edad: 34 años; de presupuesto de renta: $9,300; de horas de sueño: 6.9.
+
+## Pregunta 21
+
+**¿El presupuesto de renta mediano cambia si el inquilino tiene mascotas?**
+
+Sí, y a favor de quienes las tienen: la mediana es de $9,600 con mascotas y de $8,900 sin ellas, una diferencia de $700. Como control, calculé la misma mediana sin imputar los faltantes ($9,700 contra $8,800) y la diferencia se mantiene, así que la imputación no la explica.
+
+| Mascotas | Mediana | Media | Inquilinos |
+|---|---|---|---|
+| Con mascotas | $9,600 | $9,632.80 | 6,427 |
+| Sin mascotas | $8,900 | $8,820.69 | 5,573 |
+
+![Renta mediana según mascotas](figuras/p21.png)
+
+Esto describe una asociación entre ambas variables; con estos datos no se puede decir que tener mascotas cause un presupuesto mayor. Para reproducirlo, ejecute `python eda_inquilinos.py`: la sección final del resumen y la gráfica `figuras/p21.png` corresponden a esta pregunta.
