@@ -79,8 +79,30 @@ def guarda(fig, nombre):
     plt.close(fig)
 
 
+def pregunta_21(df, sin_imputar):
+    """Pregunta 21: ¿el presupuesto de renta mediano cambia si el inquilino tiene mascotas?"""
+    resumen = df.groupby("mascotas")["presupuesto_renta"].agg(["median", "mean", "count"]).round(2)
+    # Control: la misma mediana sin imputar (la imputación usa la mediana global y podría acercar los grupos)
+    sin = sin_imputar.groupby("mascotas")["presupuesto_renta"].median()
+    resumen["mediana sin imputar"] = sin
+    print("\nPregunta 21: presupuesto de renta según mascotas")
+    print(resumen.to_string())
+    diferencia = resumen.loc["con mascotas", "median"] - resumen.loc["sin mascotas", "median"]
+    print(f"Diferencia de medianas (con - sin mascotas): ${diferencia:,.0f}")
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.bar(resumen.index, resumen["median"], color=["#4c78a8", "#9ecae9"])
+    for i, v in enumerate(resumen["median"]):
+        ax.text(i, v + 150, f"${v:,.0f}", ha="center")
+    ax.set_title("Renta mediana según mascotas")
+    ax.set_xlabel("Mascotas")
+    ax.set_ylabel("Presupuesto de renta mediano ($)")
+    ax.set_ylim(0, resumen["median"].max() * 1.15)
+    guarda(fig, "p21.png")
+
+
 def main():
-    df, _ = limpiar()
+    df, sin_imputar = limpiar()
     print("Filas y columnas tras la limpieza:", df.shape)
     print("Valores faltantes restantes:", int(df.isna().sum().sum()))
 
@@ -125,6 +147,8 @@ def main():
         a.set_ylabel("Frecuencia")
         a.legend()
     guarda(fig, "distribuciones.png")
+
+    pregunta_21(df, sin_imputar)
 
 
 if __name__ == "__main__":
